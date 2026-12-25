@@ -101,8 +101,8 @@
       host.replaceChildren();
       if(!filtered.length){
         const box=document.createElement("div");box.className="empty";
-        const strong=document.createElement("strong");strong.textContent=entries.length?"該当する語録が見つかりません":"語録データはまだ登録されていません";
-        const p=document.createElement("p");p.textContent=entries.length?"検索語や五十音の条件を変更してください。":"語録データを data/entries.json に追加すると、ここに五十音順で表示されます。";
+        const strong=document.createElement("strong");strong.textContent="該当する語録が見つかりません";
+        const p=document.createElement("p");p.textContent="検索語や五十音の条件を変更してください。";
         box.append(strong,p);host.append(box);return;
       }
       let current="";
