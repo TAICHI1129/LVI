@@ -52,6 +52,7 @@
     const host = document.getElementById("entries");
     const count = document.getElementById("count");
     let entries = [];
+    let loadState = "loading";
     let activeRow = "すべて";
     const button = (label, value) => {
       const b = document.createElement("button"); b.className="kana"; b.type="button"; b.textContent=label;
@@ -97,8 +98,17 @@
         if(!q)return true;
         return [e.headword,e.reading,e.meaning,e.etymology,e.originalMeaning,e.semanticChange,e.phonologicalChange,e.morphologicalChange,e.syntacticChange,e.pragmaticChange,...(e.partOfSpeech||[]),...(e.examples||[]),...(e.sources||[]),...(e.related||[])].filter(Boolean).join(" ").toLocaleLowerCase("ja").includes(q);
       }).sort((a,b)=>collator.compare(hira(a.reading||a.headword||""),hira(b.reading||b.headword||"")));
-      count.textContent=filtered.length+" / "+entries.length+" 件";
+      count.textContent=loadState==="loaded"?filtered.length+" / "+entries.length+" 件":(loadState==="loading"?"読み込み中…":"読み込みエラー");
       host.replaceChildren();
+      if(loadState==="loading"){
+        const p=document.createElement("p");p.className="empty";p.textContent="語録を読み込んでいます…";host.append(p);return;
+      }
+      if(loadState==="error"){
+        const box=document.createElement("div");box.className="empty";
+        const strong=document.createElement("strong");strong.textContent="語録データを読み込めませんでした";
+        const p=document.createElement("p");p.textContent="ページを再読み込みしてください。問題が続く場合は、データの読み込み状況を確認してください。";
+        box.append(strong,p);host.append(box);return;
+      }
       if(!filtered.length){
         const box=document.createElement("div");box.className="empty";
         const strong=document.createElement("strong");strong.textContent="該当する語録が見つかりません";
@@ -112,7 +122,25 @@
         host.append(card(e));
       });
     }
-    fetch("data/entries.json").then(r=>{if(!r.ok)throw new Error("data load failed");return r.json()}).then(data=>{entries=Array.isArray(data)?data:(data.entries||[]);render()}).catch(()=>{entries=[];render();const p=document.createElement("p");p.className="note";p.textContent="語録データを読み込めませんでした。data/entries.json の配置とJSON形式を確認してください。";host.append(p)});
+    async function loadEntries(){
+      try{
+        const pagePath=location.pathname.endsWith("/")?location.pathname:location.pathname+"/";
+        const dataUrl=new URL(pagePath+"data/entries.json",location.origin);
+        const response=await fetch(dataUrl,{cache:"no-store"});
+        if(!response.ok)throw new Error("HTTP "+response.status+" "+response.statusText);
+        const data=await response.json();
+        if(!Array.isArray(data))throw new Error("語録データの形式が配列ではありません");
+        entries=data.filter(item=>item&&typeof item==="object"&&!Array.isArray(item)&&typeof item.headword==="string");
+        if(entries.length!==data.length)throw new Error("語録データに不正な項目があります");
+        loadState="loaded";
+        render();
+      }catch(error){
+        loadState="error";
+        console.error("LVI data loading error:",error);
+        render();
+      }
+    }
+    loadEntries();
     search.addEventListener("input",render);
   </script>
 </body>
