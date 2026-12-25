@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <meta name="description" content="Lexicon Vocabulorum Inmuanorum (LVI) — 淫夢語録の語源・意味・品詞・用例・言語変化を記録する語彙辞典。">
+  <title>LVI — Lexicon Vocabulorum Inmuanorum</title>
+  <style>
+    :root{color-scheme:light;--ink:#18283d;--muted:#68778a;--line:#dce3eb;--paper:#f5f7fa;--card:#fff;--navy:#14243a;--gold:#b79a61;--accent:#315b83}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.7}
+    a{color:inherit}.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+    header{padding:38px 0 30px}.eyebrow{font-size:.72rem;letter-spacing:.18em;color:#d8c69e;font-weight:700}.brand{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,5vw,3rem);line-height:1.18;margin:10px 0 8px;font-weight:500}.abbr{color:#d8c69e;font-size:.86rem;letter-spacing:.16em}.subtitle{margin:12px 0 0;color:#d5dce5;font-size:.94rem}
+    main{padding:30px 0 70px}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:22px}.intro h1{font-size:1.25rem;margin:0}.intro p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+    .count{white-space:nowrap;color:var(--muted);font-size:.84rem}.searchbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 15px;box-shadow:0 2px 10px #152b4210}.searchbox span{font-size:1.15rem;color:var(--muted)}.searchbox input{width:100%;border:0;outline:0;background:transparent;padding:15px 0;font:inherit;color:var(--ink)}
+    .tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}.kana{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer}.kana:hover,.kana[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .section-title{font-size:1rem;margin:26px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.section-title:before{content:"";width:4px;height:1.1em;background:var(--gold);border-radius:4px}
+    .entry{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}.entry summary{cursor:pointer;list-style:none;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}.entry summary::-webkit-details-marker{display:none}.entry summary:after{content:"＋";color:var(--muted);font-size:1.05rem}.entry[open] summary:after{content:"−"}.headword{font-weight:700;font-size:1.04rem}.reading{display:block;color:var(--muted);font-size:.78rem;font-weight:400}.tags{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.tag{font-size:.72rem;color:#38536d;background:#edf2f7;padding:2px 8px;border-radius:99px}
+    .entry-body{border-top:1px solid var(--line);padding:15px 18px 19px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}.field{min-width:0}.field.wide{grid-column:1/-1}.field h3{font-size:.77rem;letter-spacing:.04em;color:var(--muted);margin:0 0 4px}.field p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.field ul{margin:0;padding-left:1.2rem}
+    .empty{background:#fff;border:1px dashed #c7d1dd;border-radius:10px;padding:34px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:1rem;margin-bottom:5px}.note{font-size:.78rem;color:var(--muted);margin-top:20px}
+    footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.78rem}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:640px){.wrap{width:min(100% - 26px,1080px)}header{padding:29px 0 24px}.intro{display:block}.count{margin-top:8px}.entry-body{grid-template-columns:1fr}.field.wide{grid-column:auto}.entry summary{padding:13px}.tags{max-width:45%}}
+  </style>
+</head>
+<body>
+  <div class="top"><header class="wrap">
+    <div class="eyebrow">LINGUISTIC LEXICON</div>
+    <div class="brand">Lexicon Vocabulorum Inmuanorum</div>
+    <div class="abbr">L V I</div>
+    <p class="subtitle">淫夢語録の語源・意味・用法・言語変化を記録する語彙辞典</p>
+  </header></div>
+  <main class="wrap">
+    <div class="intro"><div><h1>語録一覧</h1><p>見出し語を五十音順で掲載。語録名・読み・意味・語源などから検索できます。</p></div><div class="count" id="count" aria-live="polite">読み込み中…</div></div>
+    <label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="語録・読み・意味・語源・用例を検索…" autocomplete="off"></label>
+    <nav class="tools" id="kana-nav" aria-label="五十音順フィルター"></nav>
+    <div id="entries" aria-live="polite"></div>
+    <p class="note">語源・初出・変化については、確認できた事実、伝承されている説、推定を区別して記載します。本編への登場は収録条件ではありません。</p>
+  </main>
+  <footer><div class="wrap"><span>Lexicon Vocabulorum Inmuanorum · LVI</span><span>GitHub Pages / Static lexical database</span></div></footer>
+  <script>
+    const ROWS = [
+      ["あ","あいうえお"],["か","かきくけこがぎぐげご"],["さ","さしすせそざじずぜぞ"],["た","たちつてとだぢづでど"],["な","なにぬねの"],["は","はひふへほばびぶべぼぱぴぷぺぽ"],["ま","まみむめも"],["や","やゆよ"],["ら","らりるれろ"],["わ","わをん"]
+    ];
+    const collator = new Intl.Collator("ja", {usage:"sort", sensitivity:"base"});
+    const hira = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0)-0x60));
+    const firstRow = reading => {
+      const c = hira((reading || "").trim()).charAt(0);
+      return ROWS.find(([_, chars]) => chars.includes(c))?.[0] || "その他";
+    };
+    const nav = document.getElementById("kana-nav");
+    const search = document.getElementById("search");
+    const host = document.getElementById("entries");
+    const count = document.getElementById("count");
+    let entries = [];
+    let activeRow = "すべて";
+    const button = (label, value) => {
+      const b = document.createElement("button"); b.className="kana"; b.type="button"; b.textContent=label;
+      b.setAttribute("aria-pressed", String(activeRow===value));
+      b.addEventListener("click",()=>{activeRow=value;render()}); return b;
+    };
+    function buildNav(){
+      nav.replaceChildren(button("すべて","すべて"));
+      ROWS.forEach(([row])=>nav.append(button(row+"行",row)));
+      nav.append(button("その他","その他"));
+    }
+    function addField(parent,label,value,wide=false){
+      if(value===undefined||value===null||value===""||(Array.isArray(value)&&!value.length)) return;
+      const section=document.createElement("section"); section.className="field"+(wide?" wide":"");
+      const h=document.createElement("h3");h.textContent=label;section.append(h);
+      if(Array.isArray(value)){const ul=document.createElement("ul");value.forEach(v=>{const li=document.createElement("li");li.textContent=String(v);ul.append(li)});section.append(ul)}
+      else {const p=document.createElement("p");p.textContent=String(value);section.append(p)}
+      parent.append(section);
+    }
+    function card(entry){
+      const d=document.createElement("details");d.className="entry";
+      const s=document.createElement("summary");
+      const left=document.createElement("div");const name=document.createElement("span");name.className="headword";name.textContent=entry.headword||"（見出し未設定）";left.append(name);
+      if(entry.reading){const r=document.createElement("span");r.className="reading";r.textContent=entry.reading;left.append(r)}
+      const tags=document.createElement("div");tags.className="tags";(entry.partOfSpeech||[]).forEach(t=>{const x=document.createElement("span");x.className="tag";x.textContent=t;tags.append(x)});
+      s.append(left,tags);d.append(s);
+      const body=document.createElement("div");body.className="entry-body";
+      addField(body,"意味",entry.meaning,true);addField(body,"品詞",entry.partOfSpeech);
+      addField(body,"語源・初出",entry.etymology,true);addField(body,"原義",entry.originalMeaning,true);
+      addField(body,"意味変化",entry.semanticChange,true);addField(body,"音韻・表記変化",entry.phonologicalChange,true);
+      addField(body,"形態変化",entry.morphologicalChange,true);addField(body,"統語的変化",entry.syntacticChange,true);
+      addField(body,"語用論的変化",entry.pragmaticChange,true);addField(body,"用例",entry.examples,true);
+      addField(body,"出典・根拠",entry.sources,true);addField(body,"関連語",entry.related,true);
+      addField(body,"情報の確度",entry.evidenceStatus);
+      d.append(body);return d;
+    }
+    function render(){
+      buildNav();
+      const q=search.value.trim().toLocaleLowerCase("ja");
+      const filtered=entries.filter(e=>{
+        const row=firstRow(e.reading||e.headword);
+        if(activeRow!=="すべて"&&row!==activeRow)return false;
+        if(!q)return true;
+        return [e.headword,e.reading,e.meaning,e.etymology,e.originalMeaning,e.semanticChange,e.phonologicalChange,e.morphologicalChange,e.syntacticChange,e.pragmaticChange,...(e.partOfSpeech||[]),...(e.examples||[]),...(e.sources||[]),...(e.related||[])].filter(Boolean).join(" ").toLocaleLowerCase("ja").includes(q);
+      }).sort((a,b)=>collator.compare(hira(a.reading||a.headword||""),hira(b.reading||b.headword||"")));
+      count.textContent=filtered.length+" / "+entries.length+" 件";
+      host.replaceChildren();
+      if(!filtered.length){
+        const box=document.createElement("div");box.className="empty";
+        const strong=document.createElement("strong");strong.textContent=entries.length?"該当する語録が見つかりません":"語録データはまだ登録されていません";
+        const p=document.createElement("p");p.textContent=entries.length?"検索語や五十音の条件を変更してください。":"語録データを data/entries.json に追加すると、ここに五十音順で表示されます。";
+        box.append(strong,p);host.append(box);return;
+      }
+      let current="";
+      filtered.forEach(e=>{
+        const row=firstRow(e.reading||e.headword);
+        if(row!==current){current=row;const h=document.createElement("h2");h.className="section-title";h.textContent=row+"行";host.append(h)}
+        host.append(card(e));
+      });
+    }
+    fetch("data/entries.json").then(r=>{if(!r.ok)throw new Error("data load failed");return r.json()}).then(data=>{entries=Array.isArray(data)?data:(data.entries||[]);render()}).catch(()=>{entries=[];render();const p=document.createElement("p");p.className="note";p.textContent="語録データを読み込めませんでした。data/entries.json の配置とJSON形式を確認してください。";host.append(p)});
+    search.addEventListener("input",render);
+  </script>
+</body>
+</html>
