@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Lexicon Vocabulorum Inmuanorum",
+    "abbreviation": "LVI",
+    "japaneseName": "淫夢語彙辞典",
+    "inclusionPolicy": "本編への登場は収録条件としない。淫夢語録として認識・使用されている表現を対象とする。派生作品、二次創作、派生ミーム、改変語録、定型句も含む。ただし、単に関連付けられただけの一般語は用法と関連性を確認して区別する。",
+    "evidencePolicy": "語源・初出・意味変化は、確認済みの事実、伝承されている説、推定を区別する。出典不明の情報を確定事項として扱わない。"
+  },
+  "entries": []
+}
